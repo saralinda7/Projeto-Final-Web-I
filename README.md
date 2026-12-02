@@ -13,16 +13,19 @@ Projeto desenvolvido para a disciplina de *Desenvolvimento WEB I* (IFCE Campus M
 
 ## Estrutura do Repositório
 
-* README.md
-* index.html 
-* style.css
-* script.js
-* img/
-* docs/ 
-  * DRI.md 
-  * wireframe.png 
-  * planejamento-js.md
-  * relatorio-testes.md
+```text
+projeto-final-web1/
+├── README.md
+├── index.html
+├── style.css
+├── script.js
+├── img/
+└── docs/
+    ├── DRI.md
+    ├── wireframe.png
+    ├── planejamento-js.md
+    └── relatorio-testes.md
+```
 
 ## Publicação (GitHub Pages)
 * *Link da aplicação:*
