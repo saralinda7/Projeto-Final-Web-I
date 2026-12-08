@@ -1,0 +1,101 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #d5e8d7;
+}
+
+.legenda {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    display: flex;
+    gap: 30px;
+    padding: 20px;
+}
+
+.sala {
+    flex: 2;
+}
+
+.tela {
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    background-color: #d5e8d7;
+}
+
+.mapa {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fileira {
+    display: flex;
+    justify-content: space-between;
+}
+
+.bloco {
+    display: flex;
+    gap: 8px;
+}
+
+.assento {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: 2px solid black;
+}
+
+.assento[data-estado="selecionado"] {
+    background-color: black;
+    color: white;
+}
+
+.assento[data-estado="ocupado"] {
+    background-color: #dddddd;
+}
+
+.resumo {
+    flex: 1;
+    padding: 20px;
+    border: 4px solid #d5e8d7;
+    text-align: center;
+}
+
+.resumo button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+}
+
+.mensagens {
+    margin: 0 20px 20px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid gray;
+}
+
+footer {
+    margin: 20px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid black;
+}
