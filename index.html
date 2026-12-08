@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFriends</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CineFriends</h1>
+
+        <ul class="legenda">
+            <li><span class="assento" data-estado="disponivel"></span> Disponível</li>
+            <li><span class="assento" data-estado="selecionado"></span> Selecionado</li>
+            <li><span class="assento" data-estado="ocupado"></span> Ocupado</li>
+        </ul>
+    </header>
+
+    <main>
+
+        <section class="sala">
+            <div class="tela">Tela</div>
+
+            <div class="mapa">
+
+                <div class="fileira">
+                    <div class="bloco">
+                        <button class="assento" id="assento-A1" data-estado="disponivel">A1</button>
+                        <button class="assento" id="assento-A2" data-estado="disponivel">A2</button>
+                        <button class="assento" id="assento-A3" data-estado="ocupado">A3</button>
+                        <button class="assento" id="assento-A4" data-estado="disponivel">A4</button>
+                    </div>
+                    <div class="bloco">
+                        <button class="assento" id="assento-A5" data-estado="disponivel">A5</button>
+                        <button class="assento" id="assento-A6" data-estado="ocupado">A6</button>
+                        <button class="assento" id="assento-A7" data-estado="disponivel">A7</button>
+                        <button class="assento" id="assento-A8" data-estado="disponivel">A8</button>
+                    </div>
+                </div>
+
+                <div class="fileira">
+                    <div class="bloco">
+                        <button class="assento" id="assento-B1" data-estado="disponivel">B1</button>
+                        <button class="assento" id="assento-B2" data-estado="ocupado">B2</button>
+                        <button class="assento" id="assento-B3" data-estado="disponivel">B3</button>
+                        <button class="assento" id="assento-B4" data-estado="disponivel">B4</button>
+                    </div>
+                    <div class="bloco">
+                        <button class="assento" id="assento-B5" data-estado="ocupado">B5</button>
+                        <button class="assento" id="assento-B6" data-estado="disponivel">B6</button>
+                        <button class="assento" id="assento-B7" data-estado="disponivel">B7</button>
+                        <button class="assento" id="assento-B8" data-estado="ocupado">B8</button>
+                    </div>
+                </div>
+
+                <div class="fileira">
+                    <div class="bloco">
+                        <button class="assento" id="assento-C1" data-estado="disponivel">C1</button>
+                        <button class="assento" id="assento-C2" data-estado="disponivel">C2</button>
+                        <button class="assento" id="assento-C3" data-estado="disponivel">C3</button>
+                        <button class="assento" id="assento-C4" data-estado="ocupado">C4</button>
+                    </div>
+                    <div class="bloco">
+                        <button class="assento" id="assento-C5" data-estado="ocupado">C5</button>
+                        <button class="assento" id="assento-C6" data-estado="disponivel">C6</button>
+                        <button class="assento" id="assento-C7" data-estado="disponivel">C7</button>
+                        <button class="assento" id="assento-C8" data-estado="disponivel">C8</button>
+                    </div>
+                </div>
+
+                <div class="fileira">
+                    <div class="bloco">
+                        <button class="assento" id="assento-D1" data-estado="ocupado">D1</button>
+                        <button class="assento" id="assento-D2" data-estado="disponivel">D2</button>
+                        <button class="assento" id="assento-D3" data-estado="disponivel">D3</button>
+                        <button class="assento" id="assento-D4" data-estado="disponivel">D4</button>
+                    </div>
+                    <div class="bloco">
+                        <button class="assento" id="assento-D5" data-estado="disponivel">D5</button>
+                        <button class="assento" id="assento-D6" data-estado="disponivel">D6</button>
+                        <button class="assento" id="assento-D7" data-estado="ocupado">D7</button>
+                        <button class="assento" id="assento-D8" data-estado="disponivel">D8</button>
+                    </div>
+                </div>
+
+                <div class="fileira">
+                    <div class="bloco">
+                        <button class="assento" id="assento-E1" data-estado="disponivel">E1</button>
+                        <button class="assento" id="assento-E2" data-estado="disponivel">E2</button>
+                        <button class="assento" id="assento-E3" data-estado="disponivel">E3</button>
+                        <button class="assento" id="assento-E4" data-estado="ocupado">E4</button>
+                    </div>
+                    <div class="bloco">
+                        <button class="assento" id="assento-E5" data-estado="disponivel">E5</button>
+                        <button class="assento" id="assento-E6" data-estado="disponivel">E6</button>
+                        <button class="assento" id="assento-E7" data-estado="disponivel">E7</button>
+                        <button class="assento" id="assento-E8" data-estado="disponivel">E8</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <aside class="resumo">
+            <h2>Resumo da Reserva</h2>
+            <p>Assentos selecionados: <strong id="lista-assentos">Nenhum</strong></p>
+            <p>Quantidade: <strong id="quantidade">0</strong></p>
+            <p>Valor total: <strong id="valor-total">R$ 0,00</strong></p>
+            <button id="btn-confirmar">Confirmar reserva</button>
+            <button id="btn-limpar">Limpar seleção</button>
+        </aside>
+
+    </main>
+
+    <section class="mensagens">
+        <p id="mensagem">Selecione seus assentos no mapa.</p>
+    </section>
+
+    <footer>
+        <p>CineFriends — Reserva de Assentos</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
