@@ -28,23 +28,21 @@ function atualizarResumo() {
         quantidadeEl.textContent = String(quantidade);
     }
 
-    // RF05: Cálculo e formatação do valor total (ex.: R$ 40,00)
+   
     const totalFormatado = (quantidade * PRECO_INGRESSO).toFixed(2).replace(".", ",");
     valorTotalEl.textContent = "R$ " + totalFormatado;
 }
 
-// RF02 e RF03: Clique nos assentos do mapa
+
 for (let i = 0; i < assentos.length; i++) {
     assentos[i].onclick = function () {
         const estadoAtual = this.dataset.estado;
 
-        // RF03: Impedir seleção de assento ocupado
         if (estadoAtual === "ocupado") {
             mensagemEl.textContent = "O assento " + this.textContent.trim() + " está ocupado e não pode ser selecionado.";
             return;
         }
 
-        // RF02: Alternar entre disponível e selecionado
         if (estadoAtual === "disponivel") {
             this.dataset.estado = "selecionado";
         } else if (estadoAtual === "selecionado") {
@@ -56,7 +54,7 @@ for (let i = 0; i < assentos.length; i++) {
     };
 }
 
-// RF06: Confirmar reserva
+
 btnConfirmar.onclick = function () {
     const selecionados = document.querySelectorAll('.mapa .assento[data-estado="selecionado"]');
 
@@ -76,7 +74,6 @@ btnConfirmar.onclick = function () {
     mensagemEl.textContent = "Reserva confirmada! Assentos: " + codigosConfirmados.join(", ");
 };
 
-// RF07: Limpar seleção
 btnLimpar.onclick = function () {
     const selecionados = document.querySelectorAll('.mapa .assento[data-estado="selecionado"]');
 
