@@ -5,50 +5,77 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    color: #111;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 40px;
     background-color: #d5e8d7;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
 }
 
 .legenda {
     display: flex;
-    gap: 20px;
+    gap: 25px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
+.legenda li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.legenda .assento {
+    width: 36px;
+    height: 36px;
+}
+
 main {
     display: flex;
+    flex-wrap: wrap;
     gap: 30px;
-    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
 }
 
 .sala {
-    flex: 2;
+    flex: 2 1 480px;
 }
 
 .tela {
     padding: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     text-align: center;
+    font-size: 1.8rem;
     background-color: #d5e8d7;
 }
 
 .mapa {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .fileira {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 60px;
 }
 
 .bloco {
@@ -60,8 +87,18 @@ main {
     display: inline-block;
     width: 45px;
     height: 45px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
     background-color: white;
+    color: black;
     border: 2px solid black;
+    cursor: pointer;
+}
+
+.mapa .assento[data-estado="disponivel"]:hover {
+    background-color: #eaf4eb;
 }
 
 .assento[data-estado="selecionado"] {
@@ -71,26 +108,71 @@ main {
 
 .assento[data-estado="ocupado"] {
     background-color: #dddddd;
+    color: #222;
+    cursor: not-allowed;
+    background-image:
+        linear-gradient(to top right, transparent calc(50% - 1px), #999 calc(50% - 1px), #999 calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), #999 calc(50% - 1px), #999 calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.assento:focus-visible,
+.resumo button:focus-visible {
+    outline: 3px solid #2e7d32;
+    outline-offset: 2px;
 }
 
 .resumo {
-    flex: 1;
-    padding: 20px;
+    flex: 1 1 260px;
+    align-self: flex-start;
+    padding: 25px;
     border: 4px solid #d5e8d7;
+    border-radius: 25px;
     text-align: center;
+}
+
+.resumo h2 {
+    margin-top: 0;
 }
 
 .resumo button {
     display: block;
+    width: 100%;
+    max-width: 220px;
     margin: 10px auto;
     padding: 10px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#btn-confirmar {
+    background-color: #a8d5ab;
+}
+
+#btn-confirmar:hover {
+    background-color: #8fc593;
+}
+
+#btn-limpar {
+    background-color: #d9d9d9;
+}
+
+#btn-limpar:hover {
+    background-color: #c4c4c4;
 }
 
 .mensagens {
-    margin: 0 20px 20px;
-    padding: 15px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 20px;
     text-align: center;
     border: 1px solid gray;
+}
+
+.mensagens p {
+    margin: 0;
 }
 
 footer {
@@ -98,4 +180,30 @@ footer {
     padding: 15px;
     text-align: center;
     border: 1px solid black;
+}
+
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .fileira {
+        gap: 20px;
+    }
+
+    .bloco {
+        gap: 4px;
+    }
+
+    .assento {
+        width: 34px;
+        height: 34px;
+        font-size: 0.75rem;
+    }
+
+    .legenda .assento {
+        width: 30px;
+        height: 30px;
+    }
 }
