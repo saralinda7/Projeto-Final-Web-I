@@ -1,11 +1,32 @@
+:root {
+    --verde: #d5e8d7;
+    --verde-escuro: #2e7d32;
+    --verde-botao: #a8d5ab;
+    --verde-botao-hover: #8fc593;
+    --verde-hover-assento: #eaf4eb;
+    --preto: #111111;
+    --branco: #ffffff;
+    --cinza-ocupado: #dddddd;
+    --cinza-texto-ocupado: #222222;
+    --cinza-botao: #d9d9d9;
+    --cinza-botao-hover: #c4c4c4;
+    --cinza-borda: #808080;
+
+    --tamanho-assento: 45px;
+    --espaco-assento: 8px;
+    --corredor: 60px;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    color: #111;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--preto);
+    background-color: var(--branco);
+    line-height: 1.4;
 }
 
 header {
@@ -15,7 +36,7 @@ header {
     flex-wrap: wrap;
     gap: 15px;
     padding: 20px 40px;
-    background-color: #d5e8d7;
+    background-color: var(--verde);
 }
 
 header h1 {
@@ -26,9 +47,9 @@ header h1 {
 .legenda {
     display: flex;
     gap: 25px;
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .legenda li {
@@ -41,8 +62,8 @@ header h1 {
 }
 
 .legenda .assento {
-    width: 36px;
-    height: 36px;
+    --tamanho-assento: 36px;
+    cursor: default;
 }
 
 main {
@@ -59,11 +80,11 @@ main {
 }
 
 .tela {
-    padding: 15px;
     margin-bottom: 30px;
+    padding: 15px;
     text-align: center;
     font-size: 1.8rem;
-    background-color: #d5e8d7;
+    background-color: var(--verde);
 }
 
 .mapa {
@@ -75,49 +96,52 @@ main {
 .fileira {
     display: flex;
     justify-content: center;
-    gap: 60px;
+    gap: var(--corredor);
 }
 
 .bloco {
     display: flex;
-    gap: 8px;
+    gap: var(--espaco-assento);
 }
 
 .assento {
     display: inline-block;
-    width: 45px;
-    height: 45px;
+    width: var(--tamanho-assento);
+    height: var(--tamanho-assento);
     padding: 0;
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: bold;
-    background-color: white;
-    color: black;
-    border: 2px solid black;
+    color: var(--preto);
+    background-color: var(--branco);
+    border: 2px solid var(--preto);
     cursor: pointer;
+    transition: background-color 0.15s, transform 0.15s;
 }
 
 .mapa .assento[data-estado="disponivel"]:hover {
-    background-color: #eaf4eb;
+    background-color: var(--verde-hover-assento);
+    transform: translateY(-2px);
 }
 
 .assento[data-estado="selecionado"] {
-    background-color: black;
-    color: white;
+    color: var(--branco);
+    background-color: var(--preto);
 }
 
 .assento[data-estado="ocupado"] {
-    background-color: #dddddd;
-    color: #222;
-    cursor: not-allowed;
+    color: var(--cinza-texto-ocupado);
+    background-color: var(--cinza-ocupado);
     background-image:
         linear-gradient(to top right, transparent calc(50% - 1px), #999 calc(50% - 1px), #999 calc(50% + 1px), transparent calc(50% + 1px)),
         linear-gradient(to bottom right, transparent calc(50% - 1px), #999 calc(50% - 1px), #999 calc(50% + 1px), transparent calc(50% + 1px));
+    border-color: #555;
+    cursor: not-allowed;
 }
 
 .assento:focus-visible,
 .resumo button:focus-visible {
-    outline: 3px solid #2e7d32;
+    outline: 3px solid var(--verde-escuro);
     outline-offset: 2px;
 }
 
@@ -125,13 +149,19 @@ main {
     flex: 1 1 260px;
     align-self: flex-start;
     padding: 25px;
-    border: 4px solid #d5e8d7;
-    border-radius: 25px;
     text-align: center;
+    border: 4px solid var(--verde);
+    border-radius: 25px;
 }
 
 .resumo h2 {
-    margin-top: 0;
+    margin: 0 0 20px;
+    font-size: 1.4rem;
+}
+
+.resumo p {
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
 }
 
 .resumo button {
@@ -142,25 +172,31 @@ main {
     padding: 10px 20px;
     font-family: inherit;
     font-size: 1rem;
+    color: var(--preto);
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    transition: background-color 0.15s;
 }
 
 #btn-confirmar {
-    background-color: #a8d5ab;
+    background-color: var(--verde-botao);
 }
 
 #btn-confirmar:hover {
-    background-color: #8fc593;
+    background-color: var(--verde-botao-hover);
 }
 
 #btn-limpar {
-    background-color: #d9d9d9;
+    background-color: var(--cinza-botao);
 }
 
 #btn-limpar:hover {
-    background-color: #c4c4c4;
+    background-color: var(--cinza-botao-hover);
+}
+
+.resumo button:active {
+    transform: scale(0.98);
 }
 
 .mensagens {
@@ -168,7 +204,8 @@ main {
     margin: 0 auto 20px;
     padding: 20px;
     text-align: center;
-    border: 1px solid gray;
+    font-size: 1.1rem;
+    border: 1px solid var(--cinza-borda);
 }
 
 .mensagens p {
@@ -179,31 +216,59 @@ footer {
     margin: 20px;
     padding: 15px;
     text-align: center;
-    border: 1px solid black;
+    border: 1px solid var(--preto);
 }
 
-@media (max-width: 700px) {
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .resumo {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --tamanho-assento: 34px;
+        --espaco-assento: 4px;
+        --corredor: 18px;
+    }
+
     header {
         justify-content: center;
         padding: 15px;
+        text-align: center;
     }
 
-    .fileira {
-        gap: 20px;
+    header h1 {
+        font-size: 2rem;
     }
 
-    .bloco {
-        gap: 4px;
+    main {
+        padding: 20px 10px;
     }
 
     .assento {
-        width: 34px;
-        height: 34px;
         font-size: 0.75rem;
     }
 
     .legenda .assento {
-        width: 30px;
-        height: 30px;
+        --tamanho-assento: 30px;
+    }
+
+    .tela {
+        font-size: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .mapa .assento[data-estado="disponivel"]:hover {
+        transform: none;
     }
 }
