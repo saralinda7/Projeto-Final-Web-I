@@ -5,7 +5,7 @@
 - **Nome da aplicação:** CineFriends
 - **Contexto escolhido:** Sistema de seleção e reserva de assentos para sala de cinema
 - **Data de criação:** 02/12/2026
-- **Data da última atualização:** 08/12/2026
+- **Data da última atualização:** 15/12/2026
 
 | Nome do integrante | Usuário do GitHub | Responsabilidade principal |
 | :--- | :--- | :--- |
