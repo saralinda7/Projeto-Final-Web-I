@@ -70,3 +70,9 @@ Na aplicação, o usuário poderá visualizar o mapa da sala com a indicação d
 | :--- | :--- | :--- |
 | 08/12/2026 | Atualização do DRI. | Documentação coerente com wireframe. |
 | 08/12/2026 | Atualização do README. | Atualização da documentação e das responsabilidades. |
+| 14/12/2026 | CSS: o estado Ocupado passou a mostrar um X sobre o assento. Também foram adicionados efeito de hover nos assentos disponíveis, corredor central com largura fixa, resumo com cantos arredondados e ajustes para celular. | Seguir a decisão do DRI de que o estado ocupado não depende só da cor, e o wireframe. |
+| 14/12/2026 | CSS final: cores e tamanhos em variáveis, responsividade para tablet e celular, foco visível no teclado e ajuste da legibilidade do código nos assentos ocupados. | Organização do código e melhor usabilidade. |
+| 15/12/2026 | HTML: botões com `type="button"` e caixa de mensagens com `role="status"` e `aria-live`. | Boas práticas e acessibilidade, para que os avisos sejam lidos por leitores de tela. |
+| 15/12/2026 | HTML final: `aria-label` nos assentos e fileiras, `meta description`, `noscript` e comentários ligando cada bloco aos RFs e RTs. | Acessibilidade e facilidade de manutenção e de explicação do código. |
+| 15/12/2026 | Relatório de testes (versão 2): validação dos novos estilos do `style.css` (X nos assentos ocupados, hover, corredor fixo, responsividade e foco no teclado) em conjunto com o JavaScript. | Garantir que as melhorias visuais e de layout mantêm todos os requisitos funcionais operando corretamente. |
+| 15/12/2026 | Relatório de testes (versão final): validação das melhorias de acessibilidade e semântica do `index.html` (`type="button"`, `aria-label`, `role="status"` e `aria-live`) em conjunto com o JavaScript. | Verificar a compatibilidade da estrutura HTML atualizada e das mensagens dinâmicas com leitores de tela e com o `script.js`. |
