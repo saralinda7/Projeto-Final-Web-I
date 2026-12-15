@@ -42,4 +42,4 @@ Esta estrutura é o plano inicial e será conferida ao final do projeto para ref
 
 ## Publicação (GitHub Pages)
 
-**Link da aplicação:** será adicionado após a publicação final, até 15/12/2026.
+**Link da aplicação:** https://saralinda7.github.io/Projeto-Final-Web-I/
