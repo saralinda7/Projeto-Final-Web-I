@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CineFriends: simulação de seleção e reserva de assentos em uma sala de cinema.">
     <title>CineFriends - Reserva de Assentos</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <noscript>
+        <p>Esta aplicação precisa de JavaScript ativado para funcionar.</p>
+    </noscript>
+
+    <!-- Cabeçalho: nome da aplicação e legenda dos estados (RT01) -->
     <header>
         <h1>CineFriends</h1>
 
-        <ul class="legenda">
+        <ul class="legenda" aria-label="Legenda dos estados dos assentos">
             <li><span class="assento" data-estado="disponivel" aria-hidden="true"></span> Disponível</li>
             <li><span class="assento" data-estado="selecionado" aria-hidden="true"></span> Selecionado</li>
             <li><span class="assento" data-estado="ocupado" aria-hidden="true"></span> Ocupado</li>
@@ -20,91 +26,93 @@
 
     <main>
 
-        <section class="sala">
+        <!-- Sala: tela e mapa de assentos - RF01, RF02, RF03 (Flexbox no CSS - RT02) -->
+        <section class="sala" aria-label="Mapa de assentos da sala">
             <div class="tela">Tela</div>
 
-            <div class="mapa">
+            <div class="mapa" role="group" aria-label="Assentos">
 
-                <div class="fileira">
+                <div class="fileira" role="group" aria-label="Fileira A">
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-A1" data-estado="disponivel">A1</button>
-                        <button type="button" class="assento" id="assento-A2" data-estado="disponivel">A2</button>
-                        <button type="button" class="assento" id="assento-A3" data-estado="ocupado">A3</button>
-                        <button type="button" class="assento" id="assento-A4" data-estado="disponivel">A4</button>
+                        <button type="button" class="assento" id="assento-A1" aria-label="Assento A1" data-estado="disponivel">A1</button>
+                        <button type="button" class="assento" id="assento-A2" aria-label="Assento A2" data-estado="disponivel">A2</button>
+                        <button type="button" class="assento" id="assento-A3" aria-label="Assento A3" data-estado="ocupado">A3</button>
+                        <button type="button" class="assento" id="assento-A4" aria-label="Assento A4" data-estado="disponivel">A4</button>
                     </div>
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-A5" data-estado="disponivel">A5</button>
-                        <button type="button" class="assento" id="assento-A6" data-estado="ocupado">A6</button>
-                        <button type="button" class="assento" id="assento-A7" data-estado="disponivel">A7</button>
-                        <button type="button" class="assento" id="assento-A8" data-estado="disponivel">A8</button>
+                        <button type="button" class="assento" id="assento-A5" aria-label="Assento A5" data-estado="disponivel">A5</button>
+                        <button type="button" class="assento" id="assento-A6" aria-label="Assento A6" data-estado="ocupado">A6</button>
+                        <button type="button" class="assento" id="assento-A7" aria-label="Assento A7" data-estado="disponivel">A7</button>
+                        <button type="button" class="assento" id="assento-A8" aria-label="Assento A8" data-estado="disponivel">A8</button>
                     </div>
                 </div>
 
-                <div class="fileira">
+                <div class="fileira" role="group" aria-label="Fileira B">
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-B1" data-estado="disponivel">B1</button>
-                        <button type="button" class="assento" id="assento-B2" data-estado="ocupado">B2</button>
-                        <button type="button" class="assento" id="assento-B3" data-estado="disponivel">B3</button>
-                        <button type="button" class="assento" id="assento-B4" data-estado="disponivel">B4</button>
+                        <button type="button" class="assento" id="assento-B1" aria-label="Assento B1" data-estado="disponivel">B1</button>
+                        <button type="button" class="assento" id="assento-B2" aria-label="Assento B2" data-estado="ocupado">B2</button>
+                        <button type="button" class="assento" id="assento-B3" aria-label="Assento B3" data-estado="disponivel">B3</button>
+                        <button type="button" class="assento" id="assento-B4" aria-label="Assento B4" data-estado="disponivel">B4</button>
                     </div>
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-B5" data-estado="ocupado">B5</button>
-                        <button type="button" class="assento" id="assento-B6" data-estado="disponivel">B6</button>
-                        <button type="button" class="assento" id="assento-B7" data-estado="disponivel">B7</button>
-                        <button type="button" class="assento" id="assento-B8" data-estado="ocupado">B8</button>
-                    </div>
-                </div>
-
-                <div class="fileira">
-                    <div class="bloco">
-                        <button type="button" class="assento" id="assento-C1" data-estado="disponivel">C1</button>
-                        <button type="button" class="assento" id="assento-C2" data-estado="disponivel">C2</button>
-                        <button type="button" class="assento" id="assento-C3" data-estado="disponivel">C3</button>
-                        <button type="button" class="assento" id="assento-C4" data-estado="ocupado">C4</button>
-                    </div>
-                    <div class="bloco">
-                        <button type="button" class="assento" id="assento-C5" data-estado="ocupado">C5</button>
-                        <button type="button" class="assento" id="assento-C6" data-estado="disponivel">C6</button>
-                        <button type="button" class="assento" id="assento-C7" data-estado="disponivel">C7</button>
-                        <button type="button" class="assento" id="assento-C8" data-estado="disponivel">C8</button>
+                        <button type="button" class="assento" id="assento-B5" aria-label="Assento B5" data-estado="ocupado">B5</button>
+                        <button type="button" class="assento" id="assento-B6" aria-label="Assento B6" data-estado="disponivel">B6</button>
+                        <button type="button" class="assento" id="assento-B7" aria-label="Assento B7" data-estado="disponivel">B7</button>
+                        <button type="button" class="assento" id="assento-B8" aria-label="Assento B8" data-estado="ocupado">B8</button>
                     </div>
                 </div>
 
-                <div class="fileira">
+                <div class="fileira" role="group" aria-label="Fileira C">
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-D1" data-estado="ocupado">D1</button>
-                        <button type="button" class="assento" id="assento-D2" data-estado="disponivel">D2</button>
-                        <button type="button" class="assento" id="assento-D3" data-estado="disponivel">D3</button>
-                        <button type="button" class="assento" id="assento-D4" data-estado="disponivel">D4</button>
+                        <button type="button" class="assento" id="assento-C1" aria-label="Assento C1" data-estado="disponivel">C1</button>
+                        <button type="button" class="assento" id="assento-C2" aria-label="Assento C2" data-estado="disponivel">C2</button>
+                        <button type="button" class="assento" id="assento-C3" aria-label="Assento C3" data-estado="disponivel">C3</button>
+                        <button type="button" class="assento" id="assento-C4" aria-label="Assento C4" data-estado="ocupado">C4</button>
                     </div>
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-D5" data-estado="disponivel">D5</button>
-                        <button type="button" class="assento" id="assento-D6" data-estado="disponivel">D6</button>
-                        <button type="button" class="assento" id="assento-D7" data-estado="ocupado">D7</button>
-                        <button type="button" class="assento" id="assento-D8" data-estado="disponivel">D8</button>
+                        <button type="button" class="assento" id="assento-C5" aria-label="Assento C5" data-estado="ocupado">C5</button>
+                        <button type="button" class="assento" id="assento-C6" aria-label="Assento C6" data-estado="disponivel">C6</button>
+                        <button type="button" class="assento" id="assento-C7" aria-label="Assento C7" data-estado="disponivel">C7</button>
+                        <button type="button" class="assento" id="assento-C8" aria-label="Assento C8" data-estado="disponivel">C8</button>
                     </div>
                 </div>
 
-                <div class="fileira">
+                <div class="fileira" role="group" aria-label="Fileira D">
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-E1" data-estado="disponivel">E1</button>
-                        <button type="button" class="assento" id="assento-E2" data-estado="disponivel">E2</button>
-                        <button type="button" class="assento" id="assento-E3" data-estado="disponivel">E3</button>
-                        <button type="button" class="assento" id="assento-E4" data-estado="ocupado">E4</button>
+                        <button type="button" class="assento" id="assento-D1" aria-label="Assento D1" data-estado="ocupado">D1</button>
+                        <button type="button" class="assento" id="assento-D2" aria-label="Assento D2" data-estado="disponivel">D2</button>
+                        <button type="button" class="assento" id="assento-D3" aria-label="Assento D3" data-estado="disponivel">D3</button>
+                        <button type="button" class="assento" id="assento-D4" aria-label="Assento D4" data-estado="disponivel">D4</button>
                     </div>
                     <div class="bloco">
-                        <button type="button" class="assento" id="assento-E5" data-estado="disponivel">E5</button>
-                        <button type="button" class="assento" id="assento-E6" data-estado="disponivel">E6</button>
-                        <button type="button" class="assento" id="assento-E7" data-estado="disponivel">E7</button>
-                        <button type="button" class="assento" id="assento-E8" data-estado="disponivel">E8</button>
+                        <button type="button" class="assento" id="assento-D5" aria-label="Assento D5" data-estado="disponivel">D5</button>
+                        <button type="button" class="assento" id="assento-D6" aria-label="Assento D6" data-estado="disponivel">D6</button>
+                        <button type="button" class="assento" id="assento-D7" aria-label="Assento D7" data-estado="ocupado">D7</button>
+                        <button type="button" class="assento" id="assento-D8" aria-label="Assento D8" data-estado="disponivel">D8</button>
+                    </div>
+                </div>
+
+                <div class="fileira" role="group" aria-label="Fileira E">
+                    <div class="bloco">
+                        <button type="button" class="assento" id="assento-E1" aria-label="Assento E1" data-estado="disponivel">E1</button>
+                        <button type="button" class="assento" id="assento-E2" aria-label="Assento E2" data-estado="disponivel">E2</button>
+                        <button type="button" class="assento" id="assento-E3" aria-label="Assento E3" data-estado="disponivel">E3</button>
+                        <button type="button" class="assento" id="assento-E4" aria-label="Assento E4" data-estado="ocupado">E4</button>
+                    </div>
+                    <div class="bloco">
+                        <button type="button" class="assento" id="assento-E5" aria-label="Assento E5" data-estado="disponivel">E5</button>
+                        <button type="button" class="assento" id="assento-E6" aria-label="Assento E6" data-estado="disponivel">E6</button>
+                        <button type="button" class="assento" id="assento-E7" aria-label="Assento E7" data-estado="disponivel">E7</button>
+                        <button type="button" class="assento" id="assento-E8" aria-label="Assento E8" data-estado="disponivel">E8</button>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <aside class="resumo">
-            <h2>Resumo da Reserva</h2>
+        <!-- Resumo da reserva - RF04, RF05, RF06, RF07 (atualizado pelo JavaScript) -->
+        <aside class="resumo" aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo">Resumo da Reserva</h2>
             <p>Assentos selecionados: <strong id="lista-assentos">Nenhum</strong></p>
             <p>Quantidade: <strong id="quantidade">0</strong></p>
             <p>Valor total: <strong id="valor-total">R$ 0,00</strong></p>
@@ -114,6 +122,7 @@
 
     </main>
 
+    <!-- Caixa de mensagens: confirmação, avisos e erros (RF03, RF06) -->
     <section class="mensagens" aria-label="Mensagens">
         <p id="mensagem" role="status" aria-live="polite">Selecione seus assentos no mapa.</p>
     </section>
@@ -124,4 +133,4 @@
 
     <script src="script.js"></script>
 </body>
-                            </html>
+</html>
